@@ -1,0 +1,1808 @@
+{
+  "_meta": {
+    "description": "Sample data",
+    "count": 200
+  },
+  "findings": [
+    {
+      "id": "F-10000",
+      "caseId": "C-108",
+      "entity": "198.51.100.78",
+      "type": "ip",
+      "sourceUrl": "https://paste.example/89864",
+      "observedAt": "2026-10-23T02:04:21+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10001",
+      "caseId": "C-118",
+      "entity": "salt_drift47",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/32672",
+      "observedAt": "2026-10-12T01:32:19Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10002",
+      "caseId": "C-108",
+      "entity": "secure-992.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/50377",
+      "observedAt": "2026-09-23T05:01:22+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10003",
+      "caseId": "C-103",
+      "entity": "salt_byte45",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/84915",
+      "observedAt": "2026-09-12T11:14:30Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10004",
+      "caseId": "C-111",
+      "entity": "grim_drift23",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/18102",
+      "observedAt": "2026-09-02T00:27:27Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10005",
+      "caseId": "C-132",
+      "entity": "j.doe89@mail.example",
+      "type": "email",
+      "sourceUrl": "https://forum.example/33727",
+      "observedAt": "2026-10-07T19:02:41Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10006",
+      "caseId": "C-138",
+      "entity": "0x884827d429797c4f1f2cc937db5e40c84351f116",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/60551",
+      "observedAt": "2026-09-10T23:41:43Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10007",
+      "caseId": "C-132",
+      "entity": "0x387577e6c9796a10ee0fcd8ecffd62418f691a89",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/9300",
+      "observedAt": "2026-10-02T12:59:50+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10008",
+      "caseId": "C-103",
+      "entity": "0xd56b1b5f8bf83ec9613d075a1b5b8a4c936f17b1",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/2153",
+      "observedAt": "2026-10-30T01:15:09Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10009",
+      "caseId": "C-106",
+      "entity": "j.doe80@mail.example",
+      "type": "email",
+      "sourceUrl": "https://archive.example/14754",
+      "observedAt": "2026-09-24T01:52:46Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10010",
+      "caseId": "C-122",
+      "entity": "0x1f5a3d9aa89e72dbaec8af411c25219e173cd5f0",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/17522",
+      "observedAt": "2026-10-19T01:46:26+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10011",
+      "caseId": "C-119",
+      "entity": "0xe64df647be86d0d3f6ca0d352794f75878edd5e5",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/56176",
+      "observedAt": "2026-10-15T10:13:36Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10012",
+      "caseId": "C-135",
+      "entity": "admin80@mail.example",
+      "type": "email",
+      "sourceUrl": "https://forum.example/20602",
+      "observedAt": "2026-10-12T00:07:05+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10013",
+      "caseId": "C-123",
+      "entity": "198.51.100.36",
+      "type": "ip",
+      "sourceUrl": "https://paste.example/89683",
+      "observedAt": "2026-10-04T10:09:34Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10014",
+      "caseId": "C-113",
+      "entity": "198.51.100.124",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/50180",
+      "observedAt": "2026-10-23T21:51:14+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10015",
+      "caseId": "C-127",
+      "entity": "login-72.example",
+      "type": "domain",
+      "sourceUrl": "https://paste.example/46453",
+      "observedAt": "2026-09-28T14:19:25+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10016",
+      "caseId": "C-125",
+      "entity": "nova_fox17",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/13292",
+      "observedAt": "2026-10-02T19:41:19Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10017",
+      "caseId": "C-139",
+      "entity": "cdn-599.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/23229",
+      "observedAt": "2026-09-09T01:42:54Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10018",
+      "caseId": "C-136",
+      "entity": "cdn-266.example",
+      "type": "domain",
+      "sourceUrl": "https://paste.example/69214",
+      "observedAt": "2026-10-28T08:51:45+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10019",
+      "caseId": "C-106",
+      "entity": "secure-5.example",
+      "type": "domain",
+      "sourceUrl": "https://paste.example/39506",
+      "observedAt": "2026-10-10T21:23:22+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10020",
+      "caseId": "C-136",
+      "entity": "salt_fox77",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/3639",
+      "observedAt": "2026-09-28T20:51:07Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10021",
+      "caseId": "C-134",
+      "entity": "198.51.100.175",
+      "type": "ip",
+      "sourceUrl": "https://paste.example/84886",
+      "observedAt": "2026-10-13T10:22:06Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10022",
+      "caseId": "C-120",
+      "entity": "secure-859.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/37813",
+      "observedAt": "2026-10-22T17:51:11+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10023",
+      "caseId": "C-104",
+      "entity": "198.51.100.39",
+      "type": "ip",
+      "sourceUrl": "https://forum.example/19014",
+      "observedAt": "2026-10-04T13:16:25Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10024",
+      "caseId": "C-127",
+      "entity": "admin76@mail.example",
+      "type": "email",
+      "sourceUrl": "https://forum.example/35199",
+      "observedAt": "2026-09-15T17:16:52+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10025",
+      "caseId": "C-126",
+      "entity": "ops64@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/22545",
+      "observedAt": "2026-09-27T10:54:14+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10026",
+      "caseId": "C-125",
+      "entity": "ops48@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/78090",
+      "observedAt": "2026-10-29T02:47:20+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10027",
+      "caseId": "C-129",
+      "entity": "0x3ca5f4f9c6bb16528389445080f027cd2f424574",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/78954",
+      "observedAt": "2026-09-11T21:40:55+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10028",
+      "caseId": "C-117",
+      "entity": "echo_byte79",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/86250",
+      "observedAt": "2026-09-22T19:58:40Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10029",
+      "caseId": "C-115",
+      "entity": "0xc945386a871dd9b100550f92ec7216075f3c8206",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/87813",
+      "observedAt": "2026-10-16T02:09:01+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10030",
+      "caseId": "C-106",
+      "entity": "0xa2cb802bc8926b156071a9654423be58d4b56e5c",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/48049",
+      "observedAt": "2026-10-13T22:43:02+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10031",
+      "caseId": "C-134",
+      "entity": "198.51.100.212",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/30544",
+      "observedAt": "2026-09-13T17:52:43+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10032",
+      "caseId": "C-120",
+      "entity": "198.51.100.64",
+      "type": "ip",
+      "sourceUrl": "https://forum.example/38677",
+      "observedAt": "2026-09-25T21:47:34+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10033",
+      "caseId": "C-122",
+      "entity": "secure-308.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/82925",
+      "observedAt": "2026-09-23T17:56:32Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10034",
+      "caseId": "C-112",
+      "entity": "j.doe36@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/26173",
+      "observedAt": "2026-09-30T05:04:06Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10035",
+      "caseId": "C-122",
+      "entity": "198.51.100.82",
+      "type": "ip",
+      "sourceUrl": "https://paste.example/28281",
+      "observedAt": "2026-10-14T04:03:37Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10036",
+      "caseId": "C-125",
+      "entity": "ops33@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/58790",
+      "observedAt": "2026-10-28T07:55:52+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10037",
+      "caseId": "C-124",
+      "entity": "secure-788.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/81590",
+      "observedAt": "2026-09-10T13:31:17Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10038",
+      "caseId": "C-133",
+      "entity": "0xdc1ce6119fba1d9d7a16a28538b3043696087606",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/35307",
+      "observedAt": "2026-09-13T01:20:26+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10039",
+      "caseId": "C-113",
+      "entity": "admin96@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/26730",
+      "observedAt": "2026-09-04T23:46:54Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10040",
+      "caseId": "C-108",
+      "entity": "0x5028d50fbdc40c60631b3eee7d3e97647bddd62e",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/87064",
+      "observedAt": "2026-09-05T04:29:58Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10041",
+      "caseId": "C-117",
+      "entity": "secure-146.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/92748",
+      "observedAt": "2026-09-10T04:58:21+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10042",
+      "caseId": "C-108",
+      "entity": "secure-46.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/52031",
+      "observedAt": "2026-09-24T00:41:52Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10043",
+      "caseId": "C-123",
+      "entity": "login-345.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/82742",
+      "observedAt": "2026-09-11T11:43:06Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10044",
+      "caseId": "C-123",
+      "entity": "198.51.100.52",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/86649",
+      "observedAt": "2026-10-13T04:27:44Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10045",
+      "caseId": "C-134",
+      "entity": "198.51.100.130",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/17550",
+      "observedAt": "2026-10-03T22:42:53Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10046",
+      "caseId": "C-106",
+      "entity": "nova_byte54",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/35484",
+      "observedAt": "2026-09-25T15:05:09Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10047",
+      "caseId": "C-124",
+      "entity": "admin62@mail.example",
+      "type": "email",
+      "sourceUrl": "https://archive.example/50411",
+      "observedAt": "2026-09-13T01:25:16Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10048",
+      "caseId": "C-124",
+      "entity": "secure-19.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/55947",
+      "observedAt": "2026-10-06T13:53:51+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10049",
+      "caseId": "C-112",
+      "entity": "0x7244e1302a4a762b84cb9963bcace8cf64afa063",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/46355",
+      "observedAt": "2026-09-26T13:19:24Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10050",
+      "caseId": "C-130",
+      "entity": "grim_fox82",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/46304",
+      "observedAt": "2026-09-13T01:03:24Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10051",
+      "caseId": "C-130",
+      "entity": "login-157.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/20508",
+      "observedAt": "2026-10-09T10:20:06+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10052",
+      "caseId": "C-118",
+      "entity": "198.51.100.123",
+      "type": "ip",
+      "sourceUrl": "https://paste.example/75196",
+      "observedAt": "2026-10-22T03:53:16+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10053",
+      "caseId": "C-114",
+      "entity": "ops30@mail.example",
+      "type": "email",
+      "sourceUrl": "https://forum.example/20715",
+      "observedAt": "2026-09-28T20:09:27Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10054",
+      "caseId": "C-130",
+      "entity": "admin28@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/71845",
+      "observedAt": "2026-09-20T16:24:30Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10055",
+      "caseId": "C-124",
+      "entity": "0x82194716c6966cfe9a08d0b2ebafbf7c40e0616b",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/49394",
+      "observedAt": "2026-09-09T22:40:57Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10056",
+      "caseId": "C-107",
+      "entity": "cdn-516.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/17817",
+      "observedAt": "2026-09-30T15:20:20+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10057",
+      "caseId": "C-111",
+      "entity": "j.doe34@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/36558",
+      "observedAt": "2026-09-18T13:37:34+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10058",
+      "caseId": "C-124",
+      "entity": "198.51.100.185",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/12946",
+      "observedAt": "2026-10-30T01:50:00+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10059",
+      "caseId": "C-112",
+      "entity": "0xe7b33e289c443bd8384db645f8e390eabe2c3c5a",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/35417",
+      "observedAt": "2026-09-07T06:13:58Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10060",
+      "caseId": "C-124",
+      "entity": "cdn-390.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/77552",
+      "observedAt": "2026-10-23T09:59:46Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10061",
+      "caseId": "C-126",
+      "entity": "grim_drift25",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/62934",
+      "observedAt": "2026-10-05T23:38:39Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10062",
+      "caseId": "C-100",
+      "entity": "cdn-369.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/37582",
+      "observedAt": "2026-10-25T23:13:51Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10063",
+      "caseId": "C-121",
+      "entity": "0x8fe4d4652062e0b70b225969ec8181192490966e",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/32758",
+      "observedAt": "2026-10-09T06:55:45+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10064",
+      "caseId": "C-112",
+      "entity": "echo_fox6",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/77166",
+      "observedAt": "2026-09-20T22:35:14Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10065",
+      "caseId": "C-131",
+      "entity": "198.51.100.6",
+      "type": "ip",
+      "sourceUrl": "https://forum.example/94717",
+      "observedAt": "2026-09-14T10:57:56Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10066",
+      "caseId": "C-110",
+      "entity": "198.51.100.112",
+      "type": "ip",
+      "sourceUrl": "https://forum.example/34484",
+      "observedAt": "2026-10-10T07:13:36Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10067",
+      "caseId": "C-122",
+      "entity": "0xc760293748ec820fc94283bd90b8c510d6d28a1d",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/60436",
+      "observedAt": "2026-10-18T13:12:14Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10068",
+      "caseId": "C-108",
+      "entity": "0x1827d9dc16b1fac6d95c22b10dc0f97d53878788",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/72730",
+      "observedAt": "2026-09-22T11:24:24Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10069",
+      "caseId": "C-115",
+      "entity": "0x26d94387cacc2f57237961cc04af45ccf7cafee4",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/98035",
+      "observedAt": "2026-09-02T21:01:41Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10070",
+      "caseId": "C-106",
+      "entity": "0xf5034c5937a5ab83b552d11e08a4a0d811fc8a01",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/75637",
+      "observedAt": "2026-09-20T08:23:09+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10071",
+      "caseId": "C-127",
+      "entity": "0xe28b1144406b48f6df82aa97dc0e3428a080d1ca",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/14832",
+      "observedAt": "2026-10-07T13:30:40Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10072",
+      "caseId": "C-103",
+      "entity": "198.51.100.244",
+      "type": "ip",
+      "sourceUrl": "https://forum.example/53520",
+      "observedAt": "2026-09-03T18:17:19Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10073",
+      "caseId": "C-104",
+      "entity": "0x0515ad36285362d01dd76185e550096097cac4e4",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/10523",
+      "observedAt": "2026-10-13T05:15:02+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10074",
+      "caseId": "C-129",
+      "entity": "198.51.100.222",
+      "type": "ip",
+      "sourceUrl": "https://forum.example/33538",
+      "observedAt": "2026-10-18T18:30:23Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10075",
+      "caseId": "C-122",
+      "entity": "echo_fox69",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/63203",
+      "observedAt": "2026-10-17T15:08:44+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10076",
+      "caseId": "C-136",
+      "entity": "0x3a3e2c0feb2e38eb349da4e6fc8cb3773aaa6bb0",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/30216",
+      "observedAt": "2026-09-10T11:48:21Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10077",
+      "caseId": "C-108",
+      "entity": "admin59@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/16610",
+      "observedAt": "2026-10-20T15:24:49Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10078",
+      "caseId": "C-119",
+      "entity": "admin52@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/29140",
+      "observedAt": "2026-10-12T20:33:08Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10079",
+      "caseId": "C-120",
+      "entity": "login-381.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/57221",
+      "observedAt": "2026-10-13T21:28:16Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10080",
+      "caseId": "C-114",
+      "entity": "secure-298.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/49448",
+      "observedAt": "2026-10-24T00:49:52Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10081",
+      "caseId": "C-105",
+      "entity": "secure-682.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/79798",
+      "observedAt": "2026-10-02T10:54:42Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10082",
+      "caseId": "C-138",
+      "entity": "cdn-826.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/63792",
+      "observedAt": "2026-10-10T07:46:51+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10083",
+      "caseId": "C-138",
+      "entity": "0xfbcb566c180e1f25fba4216948f1032f7391aa5d",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/12866",
+      "observedAt": "2026-10-02T15:07:57+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10084",
+      "caseId": "C-135",
+      "entity": "salt_byte65",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/13875",
+      "observedAt": "2026-10-17T16:19:16Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10085",
+      "caseId": "C-110",
+      "entity": "j.doe15@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/19882",
+      "observedAt": "2026-09-07T01:09:10+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10086",
+      "caseId": "C-133",
+      "entity": "admin30@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/70458",
+      "observedAt": "2026-09-10T20:25:18Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10087",
+      "caseId": "C-104",
+      "entity": "0x4767c96fd8fef38c06e66f8d1a47e0faa19aa683",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/34324",
+      "observedAt": "2026-09-24T03:01:08Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10088",
+      "caseId": "C-113",
+      "entity": "198.51.100.28",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/64716",
+      "observedAt": "2026-10-26T23:42:33+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10089",
+      "caseId": "C-110",
+      "entity": "login-581.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/40680",
+      "observedAt": "2026-10-13T18:01:36+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10090",
+      "caseId": "C-122",
+      "entity": "login-993.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/71819",
+      "observedAt": "2026-09-11T07:49:25Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10091",
+      "caseId": "C-106",
+      "entity": "j.doe95@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/51759",
+      "observedAt": "2026-09-09T15:34:48Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10092",
+      "caseId": "C-108",
+      "entity": "salt_drift86",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/18350",
+      "observedAt": "2026-10-02T19:56:50Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10093",
+      "caseId": "C-105",
+      "entity": "198.51.100.63",
+      "type": "ip",
+      "sourceUrl": "https://paste.example/10091",
+      "observedAt": "2026-09-26T18:24:31Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10094",
+      "caseId": "C-131",
+      "entity": "ops27@mail.example",
+      "type": "email",
+      "sourceUrl": "https://archive.example/87154",
+      "observedAt": "2026-09-26T19:39:57Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10095",
+      "caseId": "C-103",
+      "entity": "198.51.100.203",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/24691",
+      "observedAt": "2026-09-30T22:38:47Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10096",
+      "caseId": "C-101",
+      "entity": "echo_fox56",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/56522",
+      "observedAt": "2026-10-21T19:58:21Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10097",
+      "caseId": "C-106",
+      "entity": "0xf53ff2605a25e405d8dc24f1ecaa5579bc9d92c2",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/89571",
+      "observedAt": "2026-09-03T20:08:42+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10098",
+      "caseId": "C-131",
+      "entity": "0xce965ef9e121fa22e8aa252f6da1057c0fd71652",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/76573",
+      "observedAt": "2026-09-04T03:22:58Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10099",
+      "caseId": "C-133",
+      "entity": "198.51.100.39",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/43583",
+      "observedAt": "2026-09-04T12:49:32+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10100",
+      "caseId": "C-122",
+      "entity": "198.51.100.11",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/38220",
+      "observedAt": "2026-09-18T12:31:23+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10101",
+      "caseId": "C-139",
+      "entity": "secure-638.example",
+      "type": "domain",
+      "sourceUrl": "https://paste.example/73106",
+      "observedAt": "2026-09-18T07:06:33Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10102",
+      "caseId": "C-120",
+      "entity": "echo_byte13",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/75667",
+      "observedAt": "2026-10-30T21:35:23Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10103",
+      "caseId": "C-121",
+      "entity": "198.51.100.32",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/32363",
+      "observedAt": "2026-10-02T10:27:20Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10104",
+      "caseId": "C-101",
+      "entity": "echo_fox68",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/19415",
+      "observedAt": "2026-10-26T05:07:47+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10105",
+      "caseId": "C-103",
+      "entity": "login-975.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/60141",
+      "observedAt": "2026-09-15T15:22:23+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10106",
+      "caseId": "C-122",
+      "entity": "198.51.100.209",
+      "type": "ip",
+      "sourceUrl": "https://forum.example/8611",
+      "observedAt": "2026-09-12T16:20:44+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10107",
+      "caseId": "C-105",
+      "entity": "secure-17.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/5285",
+      "observedAt": "2026-09-30T04:32:30+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10108",
+      "caseId": "C-132",
+      "entity": "j.doe94@mail.example",
+      "type": "email",
+      "sourceUrl": "https://forum.example/50809",
+      "observedAt": "2026-09-14T15:55:08+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10109",
+      "caseId": "C-125",
+      "entity": "nova_byte53",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/15378",
+      "observedAt": "2026-10-30T07:09:29Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10110",
+      "caseId": "C-130",
+      "entity": "198.51.100.102",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/95379",
+      "observedAt": "2026-09-12T17:17:26+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10111",
+      "caseId": "C-133",
+      "entity": "login-510.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/52821",
+      "observedAt": "2026-10-02T19:02:11Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10112",
+      "caseId": "C-119",
+      "entity": "0xbe44d3b8a5da6255b916fda0ee0d4a1ed8994e54",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/84772",
+      "observedAt": "2026-09-04T06:46:12+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10113",
+      "caseId": "C-108",
+      "entity": "ops28@mail.example",
+      "type": "email",
+      "sourceUrl": "https://archive.example/93863",
+      "observedAt": "2026-10-16T11:53:34+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10114",
+      "caseId": "C-115",
+      "entity": "nova_byte2",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/17586",
+      "observedAt": "2026-10-30T11:34:33Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10115",
+      "caseId": "C-112",
+      "entity": "0xa2f862aafaf4ca68288e14d2044e53932f70b774",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/82309",
+      "observedAt": "2026-09-13T14:13:02+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10116",
+      "caseId": "C-111",
+      "entity": "nova_byte30",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/57251",
+      "observedAt": "2026-09-25T15:19:03Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10117",
+      "caseId": "C-128",
+      "entity": "login-869.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/92525",
+      "observedAt": "2026-09-18T15:45:41Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10118",
+      "caseId": "C-117",
+      "entity": "198.51.100.250",
+      "type": "ip",
+      "sourceUrl": "https://forum.example/98",
+      "observedAt": "2026-10-10T23:25:15Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10119",
+      "caseId": "C-112",
+      "entity": "0x3b74a6d68924fdd89a5c6688b77f96c815091d28",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/21887",
+      "observedAt": "2026-09-27T23:11:05Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10120",
+      "caseId": "C-119",
+      "entity": "0x6b424a2c228fba13b585aed2063a237830bbf78d",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/44839",
+      "observedAt": "2026-09-27T13:36:53Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10121",
+      "caseId": "C-122",
+      "entity": "salt_byte70",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/20968",
+      "observedAt": "2026-10-16T17:11:42Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10122",
+      "caseId": "C-110",
+      "entity": "j.doe88@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/91258",
+      "observedAt": "2026-09-20T16:59:12Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10123",
+      "caseId": "C-119",
+      "entity": "198.51.100.25",
+      "type": "ip",
+      "sourceUrl": "https://paste.example/96926",
+      "observedAt": "2026-09-14T17:24:50Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10124",
+      "caseId": "C-129",
+      "entity": "cdn-802.example",
+      "type": "domain",
+      "sourceUrl": "https://paste.example/65828",
+      "observedAt": "2026-10-27T16:37:27Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10125",
+      "caseId": "C-104",
+      "entity": "grim_drift25",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/99639",
+      "observedAt": "2026-10-13T08:49:12Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10126",
+      "caseId": "C-114",
+      "entity": "0xdeb5a0eb2cbe2fb6b947b4fafcc480cb47fe590c",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/40694",
+      "observedAt": "2026-10-16T01:30:02Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10127",
+      "caseId": "C-135",
+      "entity": "grim_drift58",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/30136",
+      "observedAt": "2026-10-26T16:39:36Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10128",
+      "caseId": "C-133",
+      "entity": "cdn-69.example",
+      "type": "domain",
+      "sourceUrl": "https://paste.example/89788",
+      "observedAt": "2026-09-20T14:15:52Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10129",
+      "caseId": "C-114",
+      "entity": "secure-854.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/48184",
+      "observedAt": "2026-09-05T10:43:41Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10130",
+      "caseId": "C-123",
+      "entity": "0x3e035f588c0abeda5ca6584d8134bed9a68aa605",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/36199",
+      "observedAt": "2026-09-06T21:09:14Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10131",
+      "caseId": "C-111",
+      "entity": "0x4fa9bff7176203e7f7062824ac786c7be2a1fd32",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/30796",
+      "observedAt": "2026-10-17T09:44:26+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10132",
+      "caseId": "C-116",
+      "entity": "cdn-175.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/54519",
+      "observedAt": "2026-09-04T18:05:17Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10133",
+      "caseId": "C-134",
+      "entity": "0x6f167c178e4753fa9012050bbcdfd613f796f645",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/80522",
+      "observedAt": "2026-10-05T09:38:00Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10134",
+      "caseId": "C-135",
+      "entity": "echo_fox9",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/63517",
+      "observedAt": "2026-10-11T06:57:09Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10135",
+      "caseId": "C-100",
+      "entity": "0x391db0cd8b0c9cdcbee270439a932aa87ecc8542",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/72303",
+      "observedAt": "2026-09-01T03:26:54+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10136",
+      "caseId": "C-131",
+      "entity": "grim_fox89",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/11727",
+      "observedAt": "2026-09-22T08:11:20+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10137",
+      "caseId": "C-137",
+      "entity": "0x0680defa9556acc5ec8498bb71ad2610474b4b0a",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/40606",
+      "observedAt": "2026-10-28T16:53:17Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10138",
+      "caseId": "C-106",
+      "entity": "grim_drift47",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/7100",
+      "observedAt": "2026-09-24T02:51:42+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10139",
+      "caseId": "C-133",
+      "entity": "cdn-956.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/27427",
+      "observedAt": "2026-09-17T18:31:33+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10140",
+      "caseId": "C-123",
+      "entity": "admin3@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/6800",
+      "observedAt": "2026-09-13T20:18:58Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10141",
+      "caseId": "C-129",
+      "entity": "nova_drift29",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/26761",
+      "observedAt": "2026-09-28T09:51:14+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10142",
+      "caseId": "C-130",
+      "entity": "0xf3e7fb26c0c3819e47d419f8b6683c399cfc29ff",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/93101",
+      "observedAt": "2026-09-14T03:36:05Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10143",
+      "caseId": "C-138",
+      "entity": "0xf838e3bfe0c9727dc66adbf0e50988cc616cd97b",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/31429",
+      "observedAt": "2026-10-16T04:01:57+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10144",
+      "caseId": "C-120",
+      "entity": "0x52c5e3993d9cfeb49e93b334c51a1da71b9144d3",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/47442",
+      "observedAt": "2026-09-22T03:41:52Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10145",
+      "caseId": "C-102",
+      "entity": "0xfb4c50df57dc278fe7007e42fe7ddc481921ce3d",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/54345",
+      "observedAt": "2026-10-28T16:52:42Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10146",
+      "caseId": "C-113",
+      "entity": "echo_drift24",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/73162",
+      "observedAt": "2026-10-09T07:14:56+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10147",
+      "caseId": "C-120",
+      "entity": "0x8ff3d71cc6b297e76e35dae532c8cf623359f010",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/75908",
+      "observedAt": "2026-09-05T18:55:43+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10148",
+      "caseId": "C-100",
+      "entity": "198.51.100.56",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/17393",
+      "observedAt": "2026-10-05T12:33:38Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10149",
+      "caseId": "C-137",
+      "entity": "0x1e20ca43c7345d62b2f88b6663546f1122c0f28b",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/90451",
+      "observedAt": "2026-09-29T06:15:52+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10150",
+      "caseId": "C-127",
+      "entity": "198.51.100.4",
+      "type": "ip",
+      "sourceUrl": "https://paste.example/53399",
+      "observedAt": "2026-10-03T22:16:29Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10151",
+      "caseId": "C-110",
+      "entity": "0x20004a7474d6b45ade5805be958803e427c9d39b",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/47886",
+      "observedAt": "2026-10-14T17:48:57Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10152",
+      "caseId": "C-117",
+      "entity": "login-702.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/10913",
+      "observedAt": "2026-10-13T05:50:36+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10153",
+      "caseId": "C-110",
+      "entity": "cdn-134.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/92757",
+      "observedAt": "2026-10-19T23:35:44Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10154",
+      "caseId": "C-114",
+      "entity": "198.51.100.61",
+      "type": "ip",
+      "sourceUrl": "https://forum.example/25856",
+      "observedAt": "2026-10-06T08:53:04Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10155",
+      "caseId": "C-105",
+      "entity": "198.51.100.129",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/60646",
+      "observedAt": "2026-09-06T14:10:37+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10156",
+      "caseId": "C-111",
+      "entity": "cdn-566.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/8647",
+      "observedAt": "2026-10-19T19:45:09+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10157",
+      "caseId": "C-118",
+      "entity": "j.doe30@mail.example",
+      "type": "email",
+      "sourceUrl": "https://forum.example/62510",
+      "observedAt": "2026-10-27T11:13:35Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10158",
+      "caseId": "C-108",
+      "entity": "salt_byte82",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/30542",
+      "observedAt": "2026-10-13T22:33:50+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10159",
+      "caseId": "C-138",
+      "entity": "login-462.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/19699",
+      "observedAt": "2026-10-05T14:19:10+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10160",
+      "caseId": "C-123",
+      "entity": "cdn-513.example",
+      "type": "domain",
+      "sourceUrl": "https://paste.example/35756",
+      "observedAt": "2026-10-01T11:06:21+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10161",
+      "caseId": "C-120",
+      "entity": "secure-677.example",
+      "type": "domain",
+      "sourceUrl": "https://paste.example/28811",
+      "observedAt": "2026-10-14T14:09:45+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10162",
+      "caseId": "C-106",
+      "entity": "0x309c72c1c8a5114c907b3b35881873f4667baef2",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/24728",
+      "observedAt": "2026-10-30T19:46:49Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10163",
+      "caseId": "C-117",
+      "entity": "0x4dff8d70b60f70e2feef6917e1572fee5bf3de25",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/3410",
+      "observedAt": "2026-09-14T01:44:55Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10164",
+      "caseId": "C-117",
+      "entity": "cdn-907.example",
+      "type": "domain",
+      "sourceUrl": "https://archive.example/44254",
+      "observedAt": "2026-10-06T11:45:56Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10165",
+      "caseId": "C-126",
+      "entity": "0xa7abe898ad53e33fedca23bc3a6637b97f931b27",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/28082",
+      "observedAt": "2026-09-23T02:17:49+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10166",
+      "caseId": "C-127",
+      "entity": "0x131aa90ad0e8c38df8d10d196d108751e366b225",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/12573",
+      "observedAt": "2026-10-15T23:31:04Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10167",
+      "caseId": "C-134",
+      "entity": "salt_fox94",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/41284",
+      "observedAt": "2026-10-10T07:00:37+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10168",
+      "caseId": "C-101",
+      "entity": "j.doe85@mail.example",
+      "type": "email",
+      "sourceUrl": "https://archive.example/61418",
+      "observedAt": "2026-10-14T16:43:18+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10169",
+      "caseId": "C-124",
+      "entity": "salt_drift65",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/45548",
+      "observedAt": "2026-09-16T11:03:57Z",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10170",
+      "caseId": "C-107",
+      "entity": "ops21@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/73761",
+      "observedAt": "2026-10-13T00:49:00Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10171",
+      "caseId": "C-126",
+      "entity": "login-637.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/1991",
+      "observedAt": "2026-09-09T09:51:25Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10172",
+      "caseId": "C-132",
+      "entity": "admin43@mail.example",
+      "type": "email",
+      "sourceUrl": "https://archive.example/73948",
+      "observedAt": "2026-10-11T17:47:51+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10173",
+      "caseId": "C-128",
+      "entity": "admin28@mail.example",
+      "type": "email",
+      "sourceUrl": "https://archive.example/76650",
+      "observedAt": "2026-09-20T01:24:32Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10174",
+      "caseId": "C-106",
+      "entity": "198.51.100.200",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/90833",
+      "observedAt": "2026-09-27T04:17:32+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10175",
+      "caseId": "C-108",
+      "entity": "198.51.100.152",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/47366",
+      "observedAt": "2026-09-07T17:07:32Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10176",
+      "caseId": "C-121",
+      "entity": "0x5148e3cb0c2f0edef0aca43e610e37204866d508",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/11045",
+      "observedAt": "2026-10-06T08:35:21+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10177",
+      "caseId": "C-130",
+      "entity": "login-160.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/52360",
+      "observedAt": "2026-10-03T05:28:35Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10178",
+      "caseId": "C-117",
+      "entity": "ops0@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/85576",
+      "observedAt": "2026-10-07T13:06:26+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10179",
+      "caseId": "C-135",
+      "entity": "secure-885.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/69820",
+      "observedAt": "2026-10-13T12:30:32Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10180",
+      "caseId": "C-103",
+      "entity": "grim_drift64",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/76047",
+      "observedAt": "2026-10-18T15:28:51+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10181",
+      "caseId": "C-119",
+      "entity": "login-171.example",
+      "type": "domain",
+      "sourceUrl": "https://paste.example/3848",
+      "observedAt": "2026-10-20T19:39:14+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10182",
+      "caseId": "C-125",
+      "entity": "0x4c70922c8f75f12af3a797aaf635b4df7a78149c",
+      "type": "wallet",
+      "sourceUrl": "https://paste.example/11468",
+      "observedAt": "2026-10-17T07:16:09+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10183",
+      "caseId": "C-104",
+      "entity": "cdn-397.example",
+      "type": "domain",
+      "sourceUrl": "https://paste.example/49038",
+      "observedAt": "2026-10-11T03:11:50Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10184",
+      "caseId": "C-110",
+      "entity": "0xceb161ad3f2fb89a7e8fbab6e736c82587297e91",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/39415",
+      "observedAt": "2026-10-19T18:17:52+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10185",
+      "caseId": "C-115",
+      "entity": "grim_fox41",
+      "type": "handle",
+      "sourceUrl": "https://archive.example/88898",
+      "observedAt": "2026-10-02T23:19:06Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10186",
+      "caseId": "C-114",
+      "entity": "0x6fde1325505c934fa02060c02138e371e7a3588a",
+      "type": "wallet",
+      "sourceUrl": "https://archive.example/67464",
+      "observedAt": "2026-09-23T13:49:41Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10187",
+      "caseId": "C-119",
+      "entity": "j.doe19@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/32460",
+      "observedAt": "2026-10-28T13:15:03+03:00",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10188",
+      "caseId": "C-114",
+      "entity": "admin4@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/89212",
+      "observedAt": "2026-09-02T01:39:35Z",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10189",
+      "caseId": "C-138",
+      "entity": "echo_byte32",
+      "type": "handle",
+      "sourceUrl": "https://paste.example/40244",
+      "observedAt": "2026-10-09T05:42:53+03:00",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10190",
+      "caseId": "C-106",
+      "entity": "198.51.100.26",
+      "type": "ip",
+      "sourceUrl": "https://forum.example/61322",
+      "observedAt": "2026-10-12T05:08:19Z",
+      "notes": "Kinnitatud teisest allikast."
+    },
+    {
+      "id": "F-10191",
+      "caseId": "C-133",
+      "entity": "secure-434.example",
+      "type": "domain",
+      "sourceUrl": "https://forum.example/37325",
+      "observedAt": "2026-09-10T06:16:05+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10192",
+      "caseId": "C-120",
+      "entity": "ops73@mail.example",
+      "type": "email",
+      "sourceUrl": "https://forum.example/62268",
+      "observedAt": "2026-10-13T09:12:24+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10193",
+      "caseId": "C-102",
+      "entity": "salt_fox74",
+      "type": "handle",
+      "sourceUrl": "https://forum.example/99803",
+      "observedAt": "2026-10-11T20:21:30+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    },
+    {
+      "id": "F-10194",
+      "caseId": "C-133",
+      "entity": "198.51.100.236",
+      "type": "ip",
+      "sourceUrl": "https://paste.example/27573",
+      "observedAt": "2026-09-05T18:49:43+03:00",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10195",
+      "caseId": "C-113",
+      "entity": "admin34@mail.example",
+      "type": "email",
+      "sourceUrl": "https://forum.example/829",
+      "observedAt": "2026-09-19T10:03:51Z",
+      "notes": "Observed beaconing every 300s."
+    },
+    {
+      "id": "F-10196",
+      "caseId": "C-104",
+      "entity": "admin54@mail.example",
+      "type": "email",
+      "sourceUrl": "https://paste.example/45078",
+      "observedAt": "2026-10-02T13:04:36+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10197",
+      "caseId": "C-123",
+      "entity": "198.51.100.166",
+      "type": "ip",
+      "sourceUrl": "https://archive.example/38393",
+      "observedAt": "2026-10-14T06:50:50Z",
+      "notes": "Linked to infrastructure reuse."
+    },
+    {
+      "id": "F-10198",
+      "caseId": "C-118",
+      "entity": "ops98@mail.example",
+      "type": "email",
+      "sourceUrl": "https://forum.example/68028",
+      "observedAt": "2026-10-11T23:25:54+03:00",
+      "notes": "Seen in phishing kit config."
+    },
+    {
+      "id": "F-10199",
+      "caseId": "C-109",
+      "entity": "0xff5d2c37f44b057443beeb9dcfd738f1a82498e0",
+      "type": "wallet",
+      "sourceUrl": "https://forum.example/65752",
+      "observedAt": "2026-09-06T11:02:16+03:00",
+      "notes": "Allikas on ebakindel, vajab kontrolli."
+    }
+  ]
+}
