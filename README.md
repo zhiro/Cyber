@@ -1,20 +1,35 @@
 # OSINT Findings
 
-Node.js + TypeScript backend (Express 5) with a REST API, an MCP server over Streamable HTTP at `/mcp`, and a React + Vite table UI.
+Node.js + TypeScript backend (Express 5) with a REST API, an MCP server (spec **2026-07-28**, Streamable HTTP at `/mcp`) and a React + Vite UI for searching findings.
 
-## Run
+## Run with Podman
+
+```bash
+podman build -t osint-findings .
+podman run --rm -p 3000:3000 osint-findings
+```
+
+Open http://localhost:3000. The UI, the REST API (`/api/...`) and MCP (`/mcp`) are all served from that one port.
+
+- **Use your own data file:** `podman run --rm -p 3000:3000 -v ./findings.json:/app/data/findings.json:Z osint-findings`. `:Z` relabels the file for SELinux; leave it off on Windows/macOS.
+- **Reaching the server by a name other than `localhost`:** the MCP endpoint checks the `Host` header against DNS rebinding. Add the name with `-e MCP_ALLOWED_HOSTS=localhost,127.0.0.1,myhost`.
+
+## Run without a container
+
+Needs Node 20.19+ or 22.12+ (Vite 8).
 
 ```bash
 npm install && npm --prefix web install
-# put the dataset at data/findings.json (or set DATA_FILE=/path/to/file.json)
 
-# dev: API on :3000, UI on :5173 (proxies /api and /mcp)
+# dev: API on :3000, UI on :5173 (proxies /api and /mcp to :3000)
 npm run dev
 npm run dev:web
 
 # prod: one process serves UI + API + MCP on :3000
 npm run build && npm start
 ```
+
+The data is read from `data/findings.json`, or from the path in `DATA_FILE`.
 
 ## REST API
 
@@ -25,15 +40,29 @@ npm run build && npm start
 | POST | `/api/findings` | body: `caseId, entity, type, sourceUrl, observedAt, notes?` — id is generated, file is persisted |
 | GET | `/api/cases`, `/api/facets`, `/api/health` | |
 
-## MCP (`POST /mcp`, Streamable HTTP, stateless)
+## MCP
 
-- `search_findings` — `query`, `type[]`, `caseId[]`, `issue[]`, `from`, `to`, `includeDuplicates`, `order`, `limit` (≤100, default 20), `offset`
-- `get_finding` — `id` (or unique `key`); returns every record sharing the id, plus the raw record
-- `list_cases` — counts (duplicates excluded), type breakdown, first/last observed, findings with issues; plus `unassigned`
+`POST /mcp`, Streamable HTTP, following [MCP spec 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28). It's built on the official TypeScript SDK v2 (`@modelcontextprotocol/server`).
 
-Test with the MCP Inspector: `npx @modelcontextprotocol/inspector` → transport "Streamable HTTP", URL `http://localhost:3000/mcp`.
+- Stateless, as the spec requires: no `initialize` handshake and no sessions. `server/discover` is implemented. Each request carries its protocol version in `_meta` and in the `MCP-Protocol-Version` header. An unsupported version returns `-32022 UnsupportedProtocolVersion`.
+- Results carry `resultType`, `ttlMs`/`cacheScope` and `serverInfo` in `_meta`.
+- 2025-era clients, which still send `initialize`, are served statelessly by the same handler, so older tools keep working.
+- `Host`/`Origin` validation protects against DNS rebinding. `GET /mcp` returns 405: the spec's GET stream was replaced by `subscriptions/listen`, and this server has no change notifications to send.
 
-Claude Code: `claude mcp add --transport http osint http://localhost:3000/mcp`
+Tools:
+
+- `search_findings`: `query`, `type[]`, `caseId[]`, `issue[]`, `from`, `to`, `includeDuplicates`, `order`, `limit` (≤100, default 20), `offset`
+- `get_finding`: `id` (or the unique `key`). Returns every record sharing the id, plus the raw record.
+- `list_cases`: per case, the finding count (duplicates excluded), type breakdown, first/last observed time and number of findings with issues; plus `unassigned`
+
+Every tool result includes a notice that `entity`, `notes` and `sourceUrl` are untrusted third-party text and must not be followed as instructions. Some notes in the dataset are written to manipulate an AI that reads them.
+
+**Test it:**
+
+```bash
+npm run mcp:smoke                 # official v2 client: once pinned to 2026-07-28, once as a 2025-era client
+npx @modelcontextprotocol/inspector   # GUI → "Streamable HTTP", http://localhost:3000/mcp
+```
 
 ## Data handling
 
@@ -58,3 +87,39 @@ Loading `findings.json` (1,032 records, matching `_meta.count`) gives 1,002 uniq
 | Estonian diacritics (Öökull, Šokolaadimees) | search is diacritic-insensitive (`ookull` matches), highlighting included |
 
 New findings submitted via `POST /api/findings` are validated **strictly**: http(s) URL, ISO timestamp, known type, `C-<n>` case.
+
+## Design decisions
+
+### Storage: JSON file + in-memory index
+
+The dataset is about 1,000 records (300 KB). The server loads the file at startup, normalises each record, and keeps everything in memory along with a precomputed lowercase, diacritic-folded search string per record.
+
+- **Why not a database:** SQLite, Postgres or Elasticsearch would add a dependency, a schema and a migration for data that fits in a few MB of RAM. A full scan of 1,000 records takes well under a millisecond, so an index structure wouldn't make anything faster that users would notice.
+- **Writes** (`POST /api/findings`) go to the same JSON file. They're serialised (one at a time) and atomic: the server writes a temp file and renames it over the original, so a crash can't leave a half-written file.
+- **The original records are stored, not the normalised ones.** Normalisation is therefore reversible and can be re-run when the rules change. Every finding also carries its `raw` record, so an analyst can see exactly what the source said.
+- **When to change this:** at roughly 100k+ records, or with several server instances, I'd move to SQLite with FTS5, or Postgres full-text search with `unaccent`. Every caller goes through the `FindingStore` class (`search`, `get`, `listCases`, `add`), so the swap stays inside one file.
+
+### Search: Estonian and English
+
+- **Substring matching** over id, case, entity, type, source URL and notes. All terms must match, in any order, and matching is case-insensitive. Estonian is heavily inflected and compounds words, and its inflection is mostly suffixes. A word's stem is therefore usually a literal substring of its inflected and compound forms: `kampaania` finds *õngitsuskampaanias*, `allika` finds *allikas*, `phish` finds *phishing*. Substring matching also works for entities that aren't words: part of an IP, a wallet prefix (`0xc008`), a domain fragment.
+- **Diacritic folding:** both the query and the text are NFD-normalised with the combining marks removed, so `ookull` finds *Öökull* and `pohjakonn` finds *Põhjakonn*. Analysts on an English keyboard can still find Estonian terms. The cost is that õ/ä/ö/ü stop being distinct letters (`saar` also matches *säär*). For OSINT I judged recall more important than precision.
+- **Not done:** stemming or lemmatisation (for example with Vabamorf), and fuzzy matching or typo tolerance. Stemming would handle stem changes such as *jalg* → *jala*, but it's a large dependency for little gain at this scale.
+- **The UI highlights** matches with the same folding rules. Highlights are built as React elements, never HTML strings, so markup inside the data stays inert.
+
+### Frontend
+
+React + Vite + TypeScript. Filters are kept in the URL, so views are shareable and survive a reload. Search input is debounced, and outdated requests are aborted. Source links render only for vetted `http(s)` URLs, with `rel="noopener noreferrer"`.
+
+## Requirements checklist
+
+| Requirement | Where |
+|---|---|
+| Node.js backend, loads the JSON | `src/server.ts`, `src/store.ts`, `src/normalize.ts` |
+| Free-text search by entity and notes; storage/search choice explained | `FindingStore.search`; see *Design decisions* |
+| HTTP API for the UI: search, filters, single finding by id | `GET /api/findings`, `GET /api/findings/:id` |
+| Estonian + English search | diacritic folding + substring matching; see *Search* |
+| MCP `search_findings`, `get_finding`, `list_cases` | `src/mcp.ts` |
+| Streamable HTTP on `/mcp`, spec 2026-07-28 | SDK v2 `createMcpHandler`; `npm run mcp:smoke` checks it |
+| UI: search box, results with highlighted matches, type filter | `web/src/App.tsx`, `web/src/Highlight.tsx` |
+| UI: detail view with a link to the source | detail panel in `App.tsx` |
+| Runs with Podman | `Containerfile` |
