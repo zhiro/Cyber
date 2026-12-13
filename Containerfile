@@ -1,5 +1,5 @@
-# Build: podman build -t osint-findings .
-# Run:   podman run --rm -p 3000:3000 osint-findings
+# Build: podman build -t cyber .
+# Run:   podman run --rm -p 3000:3000 cyber
 # Fully qualified image names so Podman doesn't prompt for a registry.
 
 # ---- build stage: compile backend (tsc) and frontend (vite) ----

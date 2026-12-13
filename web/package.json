@@ -1,5 +1,5 @@
 {
-  "name": "osint-findings-web",
+  "name": "cyber-web",
   "private": true,
   "type": "module",
   "scripts": {

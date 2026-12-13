@@ -23,7 +23,7 @@ const result = (data: Record<string, unknown>) => {
 // instance; the store is created once at startup and shared via closure.
 function buildServer(store: FindingStore): McpServer {
   const server = new McpServer(
-    { name: "osint-findings", version: "2.0.0" },
+    { name: "cyber", version: "2.0.0" },
     { instructions: `Search and inspect OSINT findings grouped into cases. ${UNTRUSTED_NOTICE}` },
   );
 

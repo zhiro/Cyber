@@ -6,7 +6,7 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 const url = new URL(process.argv[2] ?? "http://localhost:3000/mcp");
 
 async function run(label: string, mode: "legacy" | { pin: string }) {
-  const client = new Client({ name: "osint-smoke", version: "1.0.0" });
+  const client = new Client({ name: "cyber-smoke", version: "1.0.0" });
   client.setVersionNegotiation({ mode });
   await client.connect(new StreamableHTTPClientTransport(url));
 

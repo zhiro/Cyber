@@ -1,17 +1,17 @@
-# OSINT Findings
+# cyber
 
 Node.js + TypeScript backend (Express 5) with a REST API, an MCP server (spec **2026-07-28**, Streamable HTTP at `/mcp`) and a React + Vite UI for searching findings.
 
 ## Run with Podman
 
 ```bash
-podman build -t osint-findings .
-podman run --rm -p 3000:3000 osint-findings
+podman build -t cyber .
+podman run --rm -p 3000:3000 cyber
 ```
 
 Open http://localhost:3000. The UI, the REST API (`/api/...`) and MCP (`/mcp`) are all served from that one port.
 
-- **Use your own data file:** `podman run --rm -p 3000:3000 -v ./findings.json:/app/data/findings.json:Z osint-findings`. `:Z` relabels the file for SELinux; leave it off on Windows/macOS.
+- **Use your own data file:** `podman run --rm -p 3000:3000 -v ./findings.json:/app/data/findings.json:Z cyber`. `:Z` relabels the file for SELinux; leave it off on Windows/macOS.
 - **Reaching the server by a name other than `localhost`:** the MCP endpoint checks the `Host` header against DNS rebinding. Add the name with `-e MCP_ALLOWED_HOSTS=localhost,127.0.0.1,myhost`.
 
 ## Run without a container
