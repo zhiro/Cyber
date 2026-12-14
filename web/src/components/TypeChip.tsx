@@ -21,7 +21,7 @@ const TypeChip = ({ text, selected = false, count, onClick }: Props) => {
       sx={{
         font: 'inherit',
         fontSize: 12,
-        height: onClick ? 28 : 22,
+        height: onClick ? 26 : 22,
         display: 'inline-flex',
         alignItems: 'center',
         gap: '6px',

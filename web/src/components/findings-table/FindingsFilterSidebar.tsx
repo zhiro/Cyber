@@ -12,7 +12,7 @@ type Props = {
 };
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <Typography sx={{ fontSize: 11, fontWeight: 600, letterSpacing: '.04em', color: COLOR.BLUEGRAY, textTransform: 'uppercase', mb: 1 }}>
+  <Typography sx={{ fontSize: 11, fontWeight: 600, letterSpacing: '.04em', color: COLOR.BLUEGRAY, textTransform: 'uppercase', mb: 0.75 }}>
     {children}
   </Typography>
 );
@@ -25,22 +25,30 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
   return (
     <Stack
       component="aside"
-      spacing={3}
+      spacing={2.25}
       sx={{
-        width: 280,
+        width: 320,
         flexShrink: 0,
         height: '100%',
         overflowY: 'auto',
-        p: 3,
+        px: 3,
+        py: 2.5,
         borderRight: `1px solid ${COLOR.BORDER}`,
         backgroundColor: COLOR.SURFACE,
       }}
     >
-      <Typography sx={{ color: COLOR.LIGHTGRAY, fontSize: 17, fontWeight: 600 }}>Filters</Typography>
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 30 }}>
+        <Typography sx={{ color: COLOR.LIGHTGRAY, fontSize: 17, fontWeight: 600 }}>Filters</Typography>
+        {hasFilters ? (
+          <Button size="small" startIcon={<FilterAltOff />} onClick={onClear} sx={{ py: 0.25 }}>
+            Clear all
+          </Button>
+        ) : null}
+      </Box>
 
       <Box>
         <SectionLabel>Type</SectionLabel>
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           {facets.types.map((t) => (
             <TypeChip
               key={t.value}
@@ -61,7 +69,7 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
           role="group"
           aria-label="Cases"
           sx={{
-            maxHeight: 264,
+            maxHeight: 210,
             overflowY: 'auto',
             border: `1px solid ${COLOR.BORDER}`,
             backgroundColor: COLOR.BACKGROUND,
@@ -78,7 +86,7 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
                   alignItems: 'center',
                   gap: 1,
                   px: 1,
-                  height: 32,
+                  height: 30,
                   cursor: 'pointer',
                   fontSize: 13,
                   backgroundColor: checked ? COLOR.ACCENT_BG : 'transparent',
@@ -105,24 +113,25 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
 
       <Box>
         <SectionLabel>Observed</SectionLabel>
-        {(['from', 'to'] as const).map((k) => (
-          <Box key={k} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1 }}>
-            <Typography sx={{ width: 36, fontSize: 13, color: COLOR.BLUEGRAY }}>{k === 'from' ? 'From' : 'To'}</Typography>
+        <Box sx={{ display: 'flex', gap: 1, mt: 1.5 }}>
+          {(['from', 'to'] as const).map((k) => (
             <TextField
+              key={k}
               type="date"
               size="small"
-              fullWidth
+              label={k === 'from' ? 'From' : 'To'}
               value={query[k]}
               onChange={(e) => update({ [k]: e.target.value })}
-              sx={{ '& input': { py: '6px', px: 1.25, fontSize: 13, colorScheme: 'dark' } }}
+              slotProps={{ inputLabel: { shrink: true } }}
+              sx={{ flex: 1, minWidth: 0, '& input': { py: '7px', px: 1.25, fontSize: 13, colorScheme: 'dark' } }}
             />
-          </Box>
-        ))}
+          ))}
+        </Box>
       </Box>
 
       <Box>
         <SectionLabel>Data quality</SectionLabel>
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           <IssueChip label="Any issue" selected={query.issue.includes('any')} onClick={() => update({ issue: toggle(query.issue, 'any') })} />
           {facets.issues.map((i) => (
             <IssueChip
@@ -139,15 +148,10 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
             <Checkbox size="small" checked={query.includeDuplicates} onChange={(e) => update({ includeDuplicates: e.target.checked })} />
           }
           label={<Typography sx={{ fontSize: 13 }}>Show {facets.duplicates} duplicate records</Typography>}
-          sx={{ mt: 1.5 }}
+          sx={{ mt: 0.75, mb: -0.5 }}
         />
       </Box>
 
-      {hasFilters ? (
-        <Button size="small" startIcon={<FilterAltOff />} onClick={onClear} sx={{ alignSelf: 'flex-start' }}>
-          Clear all filters
-        </Button>
-      ) : null}
     </Stack>
   );
 };
@@ -161,7 +165,7 @@ const IssueChip = ({ label, count, selected, onClick }: { label: string; count?:
     sx={{
       font: 'inherit',
       fontSize: 12,
-      height: 28,
+      height: 26,
       display: 'inline-flex',
       alignItems: 'center',
       gap: '6px',

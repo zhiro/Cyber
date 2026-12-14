@@ -14,6 +14,9 @@ export const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
+        // The app is a fixed full-window layout: only the sidebar and the table scroll, never the page.
+        // Without this, a tooltip popper near the window edge (e.g. the pagination arrows in the
+        // bottom-right corner) briefly overflows and Windows browsers add page scrollbars.
         'html, body, #root': { height: '100%', overflow: 'hidden' },
         // Search-term highlights (built as React <mark> elements by Highlight, never from data)
         mark: { backgroundColor: COLOR.HIGHLIGHT, color: 'inherit', borderRadius: 2, padding: '0 1px' },
