@@ -14,6 +14,7 @@ export const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
+        'html, body, #root': { height: '100%', overflow: 'hidden' },
         // Search-term highlights (built as React <mark> elements by Highlight, never from data)
         mark: { backgroundColor: COLOR.HIGHLIGHT, color: 'inherit', borderRadius: 2, padding: '0 1px' },
       },

@@ -29,7 +29,7 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
       sx={{
         width: 280,
         flexShrink: 0,
-        height: '100vh',
+        height: '100%',
         overflowY: 'auto',
         p: 3,
         borderRight: `1px solid ${COLOR.BORDER}`,

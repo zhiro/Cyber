@@ -7,7 +7,7 @@ import FindingsTab from '@/components/findings-table/FindingsTab';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
-      <CssBaseline />
+      <CssBaseline enableColorScheme />
       <FindingsTab />
     </ThemeProvider>
   </StrictMode>,

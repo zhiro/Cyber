@@ -31,7 +31,7 @@ const FindingsTable = ({ data, facets, isLoading, error, query, searchText, onSe
     update({ sort: key, order: query.sort === key && query.order === 'desc' ? 'asc' : 'desc', page: query.page });
 
   return (
-    <Box sx={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
+    <Box sx={{ display: 'flex', height: '100%', overflow: 'hidden' }}>
       <FindingsFilterSidebar query={query} facets={facets} update={update} onClear={onClearFilters} />
 
       <Stack sx={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
