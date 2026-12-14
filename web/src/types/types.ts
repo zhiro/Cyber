@@ -61,27 +61,3 @@ export const DEFAULT_QUERY: FindingsQuery = {
   page: 0,
   pageSize: 25,
 };
-
-export const ISSUE_LABELS: Record<string, string> = {
-  'duplicate-id': 'Shared id',
-  duplicate: 'Duplicate',
-  'missing-case': 'No case',
-  'multiple-cases': 'Multiple cases',
-  'type-mismatch': 'Type mismatch',
-  'unknown-type': 'Unknown type',
-  'missing-source': 'No source',
-  'unsafe-url': 'Unsafe URL',
-  'invalid-url': 'Invalid URL',
-  'invalid-timestamp': 'Bad timestamp',
-  'html-in-notes': 'HTML in notes',
-  'suspected-prompt-injection': 'Prompt injection?',
-};
-
-export const FIX_LABELS: Record<string, string> = {
-  'epoch-timestamp': 'Epoch timestamp converted to ISO',
-  'trimmed-whitespace': 'Whitespace trimmed',
-  'case-normalized': 'Letter case normalised',
-  'type-synonym': 'Type synonym mapped',
-  'html-entities-decoded': 'HTML entities decoded',
-  'tracking-params-ignored': 'Tracking params ignored for de-duplication',
-};

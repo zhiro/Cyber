@@ -1,6 +1,7 @@
 import { Box, CircularProgress, Stack, Typography } from '@mui/material';
 import { COLOR } from '@/constants/color';
 import SearchField from '../SearchField';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
   total: number | undefined;
@@ -9,7 +10,10 @@ type Props = {
   onSearchChange: (value: string) => void;
 };
 
-const FindingsHeaderBar = ({ total, isLoading, searchTerm, onSearchChange }: Props) => (
+const FindingsHeaderBar = ({ total, isLoading, searchTerm, onSearchChange }: Props) => {
+  const { t } = useTranslation();
+
+  return (
   <Stack
     direction="row"
     sx={{
@@ -37,13 +41,14 @@ const FindingsHeaderBar = ({ total, isLoading, searchTerm, onSearchChange }: Pro
             whiteSpace: 'nowrap',
           }}
         >
-          Findings ({total === undefined ? '…' : total.toLocaleString()})
+          {total === undefined ? t('Findings.titleLoading') : t('Findings.title', { count: total })}
         </Typography>
         {isLoading && <CircularProgress size={18} sx={{ color: COLOR.BLUEGRAY }} />}
       </Box>
       <SearchField value={searchTerm} onChange={onSearchChange} />
     </Box>
   </Stack>
-);
+  );
+};
 
 export default FindingsHeaderBar;

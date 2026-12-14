@@ -8,12 +8,13 @@ import FindingsFilterSidebar from './FindingsFilterSidebar';
 import FindingsTableHeader, { COLUMN_COUNT } from './FindingsTableHeader';
 import FindingsTableRow from './FindingsTableRow';
 import FindingDetailDialog from './FindingDetailDialog';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
   data: SearchResult | undefined;
   facets: Facets;
   isLoading: boolean;
-  error: string | null;
+  error: number | null;
   query: FindingsQuery;
   searchText: string;
   onSearchChange: (term: string) => void;
@@ -22,6 +23,7 @@ type Props = {
 };
 
 const FindingsTable = ({ data, facets, isLoading, error, query, searchText, onSearchChange, update, onClearFilters }: Props) => {
+  const { t } = useTranslation();
   const [openFinding, setOpenFinding] = useState<Finding | null>(null);
   const items = useMemo(() => data?.items ?? [], [data]);
   const terms = useMemo(() => searchTerms(query.q), [query.q]);
@@ -39,9 +41,9 @@ const FindingsTable = ({ data, facets, isLoading, error, query, searchText, onSe
           <FindingsHeaderBar total={data?.total} isLoading={isLoading} searchTerm={searchText} onSearchChange={onSearchChange} />
         </Box>
 
-        {error && (
+        {error !== null && (
           <Alert severity="error" sx={{ mx: 3, mb: 1 }}>
-            {error}
+            {error === 0 ? t('Findings.networkError') : t('Findings.searchFailed', { status: error })}
           </Alert>
         )}
 
@@ -61,7 +63,7 @@ const FindingsTable = ({ data, facets, isLoading, error, query, searchText, onSe
               {data && items.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={COLUMN_COUNT} sx={{ textAlign: 'center', py: 6, color: COLOR.BLUEGRAY }}>
-                    No findings match these filters.
+                    {t('Findings.noResults')}
                   </TableCell>
                 </TableRow>
               )}
@@ -75,6 +77,9 @@ const FindingsTable = ({ data, facets, isLoading, error, query, searchText, onSe
           page={data && query.page * query.pageSize < Math.max(data.total, 1) ? query.page : 0}
           rowsPerPage={query.pageSize}
           rowsPerPageOptions={[25, 50, 100]}
+          labelRowsPerPage={t('Pagination.rowsPerPage')}
+          labelDisplayedRows={({ from, to, count }) => t('Pagination.displayedRows', { from, to, count })}
+          getItemAriaLabel={(type) => t(`Pagination.${type}`)}
           onPageChange={(_, page) => update({ page })}
           onRowsPerPageChange={(e) => update({ pageSize: Number(e.target.value) })}
           sx={{ borderTop: `1px solid ${COLOR.BORDER}`, backgroundColor: COLOR.SURFACE, flexShrink: 0 }}

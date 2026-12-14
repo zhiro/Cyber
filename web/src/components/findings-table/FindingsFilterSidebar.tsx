@@ -1,7 +1,9 @@
 import { Box, Button, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { FilterAltOff } from '@mui/icons-material';
 import { COLOR } from '@/constants/color';
-import { Facets, FindingsQuery, ISSUE_LABELS } from '@/types/types';
+import { Facets, FindingsQuery } from '@/types/types';
+import { issueLabel } from '@/i18n/labels';
+import { useTranslation } from 'react-i18next';
 import TypeChip from '../TypeChip';
 
 type Props = {
@@ -20,6 +22,7 @@ const SectionLabel = ({ children }: { children: React.ReactNode }) => (
 const toggle = (list: string[], value: string) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
 const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
+  const { t } = useTranslation();
   const hasFilters = query.type.length || query.caseId.length || query.issue.length || query.from || query.to || query.q;
 
   return (
@@ -38,16 +41,16 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 30 }}>
-        <Typography sx={{ color: COLOR.LIGHTGRAY, fontSize: 17, fontWeight: 600 }}>Filters</Typography>
+        <Typography sx={{ color: COLOR.LIGHTGRAY, fontSize: 17, fontWeight: 600 }}>{t('Filters.title')}</Typography>
         {hasFilters ? (
           <Button size="small" startIcon={<FilterAltOff />} onClick={onClear} sx={{ py: 0.25 }}>
-            Clear all
+            {t('General.clearAll')}
           </Button>
         ) : null}
       </Box>
 
       <Box>
-        <SectionLabel>Type</SectionLabel>
+        <SectionLabel>{t('Filters.type')}</SectionLabel>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           {facets.types.map((t) => (
             <TypeChip
@@ -63,11 +66,11 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
 
       <Box>
         <SectionLabel>
-          Cases{query.caseId.length > 0 && ` (${query.caseId.length} selected)`}
+          {query.caseId.length > 0 ? t('Filters.casesSelected', { count: query.caseId.length }) : t('Filters.cases')}
         </SectionLabel>
         <Box
           role="group"
-          aria-label="Cases"
+          aria-label={t('Filters.cases')}
           sx={{
             maxHeight: 210,
             overflowY: 'auto',
@@ -100,7 +103,7 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
                   sx={{ p: 0.25 }}
                 />
                 <Box component="span" sx={{ flex: 1 }}>
-                  {c.value === 'NONE' ? '(no case)' : c.value}
+                  {c.value === 'NONE' ? t('Filters.noCase') : c.value}
                 </Box>
                 <Box component="span" sx={{ color: COLOR.BLUEGRAY, fontSize: 12 }}>
                   {c.count}
@@ -112,14 +115,14 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
       </Box>
 
       <Box>
-        <SectionLabel>Observed</SectionLabel>
+        <SectionLabel>{t('Filters.observed')}</SectionLabel>
         <Box sx={{ display: 'flex', gap: 1, mt: 1.5 }}>
           {(['from', 'to'] as const).map((k) => (
             <TextField
               key={k}
               type="date"
               size="small"
-              label={k === 'from' ? 'From' : 'To'}
+              label={t(k === 'from' ? 'Filters.from' : 'Filters.to')}
               value={query[k]}
               onChange={(e) => update({ [k]: e.target.value })}
               slotProps={{ inputLabel: { shrink: true } }}
@@ -130,13 +133,13 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
       </Box>
 
       <Box>
-        <SectionLabel>Data quality</SectionLabel>
+        <SectionLabel>{t('Filters.dataQuality')}</SectionLabel>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-          <IssueChip label="Any issue" selected={query.issue.includes('any')} onClick={() => update({ issue: toggle(query.issue, 'any') })} />
+          <IssueChip label={t('Filters.anyIssue')} selected={query.issue.includes('any')} onClick={() => update({ issue: toggle(query.issue, 'any') })} />
           {facets.issues.map((i) => (
             <IssueChip
               key={i.value}
-              label={ISSUE_LABELS[i.value] ?? i.value}
+              label={issueLabel(t, i.value)}
               count={i.count}
               selected={query.issue.includes(i.value)}
               onClick={() => update({ issue: toggle(query.issue, i.value) })}
@@ -147,7 +150,7 @@ const FindingsFilterSidebar = ({ query, facets, update, onClear }: Props) => {
           control={
             <Checkbox size="small" checked={query.includeDuplicates} onChange={(e) => update({ includeDuplicates: e.target.checked })} />
           }
-          label={<Typography sx={{ fontSize: 13 }}>Show {facets.duplicates} duplicate records</Typography>}
+          label={<Typography sx={{ fontSize: 13 }}>{t('Filters.showDuplicates', { count: facets.duplicates })}</Typography>}
           sx={{ mt: 0.75, mb: -0.5 }}
         />
       </Box>

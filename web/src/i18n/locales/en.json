@@ -1,0 +1,86 @@
+{
+  "App": {
+    "title": "Cyber"
+  },
+  "General": {
+    "search": "Search",
+    "close": "Close",
+    "clearAll": "Clear all",
+    "none": "none",
+    "empty": "—"
+  },
+  "Search": {
+    "placeholder": "entity, notes, URL, id… (ET/EN)"
+  },
+  "Findings": {
+    "title": "Findings ({{count, number}})",
+    "titleLoading": "Findings (…)",
+    "noResults": "No findings match these filters.",
+    "searchFailed": "Search failed (HTTP {{status}})",
+    "networkError": "Could not reach the server",
+    "issueCount_one": "{{count}} data-quality issue",
+    "issueCount_other": "{{count}} data-quality issues"
+  },
+  "Filters": {
+    "title": "Filters",
+    "type": "Type",
+    "cases": "Cases",
+    "casesSelected": "Cases ({{count}} selected)",
+    "noCase": "(no case)",
+    "observed": "Observed",
+    "from": "From",
+    "to": "To",
+    "dataQuality": "Data quality",
+    "anyIssue": "Any issue",
+    "showDuplicates_one": "Show {{count}} duplicate record",
+    "showDuplicates_other": "Show {{count}} duplicate records"
+  },
+  "Columns": {
+    "id": "ID",
+    "caseId": "Case",
+    "type": "Type",
+    "entity": "Entity",
+    "observedAt": "Observed",
+    "notes": "Notes",
+    "sourceUrl": "Source"
+  },
+  "Detail": {
+    "issues": "Data-quality issues",
+    "duplicateOf": "Duplicate of <mono>{{key}}</mono>",
+    "typeMismatch": "Type mismatch (looks like {{type}})",
+    "notLinked": "(not linked)",
+    "fixes": "Normalised on import",
+    "originalRecord": "Original record",
+    "openSource": "Open source"
+  },
+  "Issues": {
+    "duplicate-id": "Shared id",
+    "duplicate": "Duplicate",
+    "missing-case": "No case",
+    "multiple-cases": "Multiple cases",
+    "type-mismatch": "Type mismatch",
+    "unknown-type": "Unknown type",
+    "missing-source": "No source",
+    "unsafe-url": "Unsafe URL",
+    "invalid-url": "Invalid URL",
+    "invalid-timestamp": "Bad timestamp",
+    "html-in-notes": "HTML in notes",
+    "suspected-prompt-injection": "Prompt injection?"
+  },
+  "Fixes": {
+    "epoch-timestamp": "Epoch timestamp converted to ISO",
+    "trimmed-whitespace": "Whitespace trimmed",
+    "case-normalized": "Letter case normalised",
+    "type-synonym": "Type synonym mapped",
+    "html-entities-decoded": "HTML entities decoded",
+    "tracking-params-ignored": "Tracking params ignored for de-duplication"
+  },
+  "Pagination": {
+    "rowsPerPage": "Rows per page:",
+    "displayedRows": "{{from}}–{{to}} of {{count, number}}",
+    "first": "Go to first page",
+    "last": "Go to last page",
+    "next": "Go to next page",
+    "previous": "Go to previous page"
+  }
+}

@@ -113,6 +113,7 @@ React + Vite + TypeScript with MUI. The components follow one split: `FindingsTa
 - **Filters** are kept in the URL, so views are shareable and survive a reload.
 - **Search input** is debounced, and outdated requests are aborted.
 - **Source links** render only for vetted `http(s)` URLs, with `rel="noopener noreferrer"`.
+- **UI text** lives in `web/src/i18n/locales/en.json` (react-i18next). Keys are type-checked, so a missing or misspelled key fails `tsc`. Only English is included for now; adding Estonian means adding `et.json` with the same keys.
 
 ## Requirements checklist
 

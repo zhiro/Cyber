@@ -22,21 +22,22 @@ export function toParams(q: FindingsQuery): URLSearchParams {
 export function useFindingsQuery(query: FindingsQuery) {
   const [data, setData] = useState<SearchResult | undefined>();
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // null = ok, 0 = network error, otherwise the HTTP status. The UI turns this into translated text.
+  const [error, setError] = useState<number | null>(null);
 
   useEffect(() => {
     const ctrl = new AbortController();
     setIsLoading(true);
     fetch(`/api/findings?${toParams(query)}`, { signal: ctrl.signal })
       .then((res) => {
-        if (!res.ok) throw new Error(`Search failed: ${res.status}`);
+        if (!res.ok) throw Object.assign(new Error('search failed'), { status: res.status });
         return res.json() as Promise<SearchResult>;
       })
       .then((r) => {
         setData(r);
         setError(null);
       })
-      .catch((e: Error) => e.name !== 'AbortError' && setError(e.message))
+      .catch((e: Error & { status?: number }) => e.name !== 'AbortError' && setError(e.status ?? 0))
       .finally(() => !ctrl.signal.aborted && setIsLoading(false));
     return () => ctrl.abort();
   }, [query]);

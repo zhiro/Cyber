@@ -1,14 +1,17 @@
 import { Box, InputAdornment, TextField } from '@mui/material';
 import { Search } from '@mui/icons-material';
 import { COLOR } from '@/constants/color';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
   value: string;
   onChange: (value: string) => void;
-  label?: string;
 };
 
-const SearchField = ({ value, onChange, label = 'Search' }: Props) => (
+const SearchField = ({ value, onChange }: Props) => {
+  const { t } = useTranslation();
+
+  return (
   <TextField
     id="findings-search"
     type="search"
@@ -18,7 +21,7 @@ const SearchField = ({ value, onChange, label = 'Search' }: Props) => (
     autoFocus
     value={value}
     onChange={(e) => onChange(e.target.value)}
-    placeholder="entity, notes, URL, id… (ET/EN)"
+    placeholder={t('Search.placeholder')}
     sx={{
       pb: '6px',
       '& .MuiInput-root': {
@@ -31,7 +34,7 @@ const SearchField = ({ value, onChange, label = 'Search' }: Props) => (
       },
       '& .MuiInput-underline:after': { transition: 'none' },
     }}
-    label={<Box sx={{ pl: 1, color: COLOR.BLUEGRAY }}>{label.toUpperCase()}</Box>}
+    label={<Box sx={{ pl: 1, color: COLOR.BLUEGRAY }}>{t('General.search').toUpperCase()}</Box>}
     slotProps={{
       inputLabel: { shrink: true },
       input: {
@@ -43,6 +46,7 @@ const SearchField = ({ value, onChange, label = 'Search' }: Props) => (
       },
     }}
   />
-);
+  );
+};
 
 export default SearchField;

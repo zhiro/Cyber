@@ -2,7 +2,9 @@ import { Box, Button, Dialog, DialogActions, DialogContent, IconButton, Typograp
 import { Close, OpenInNew, TravelExploreOutlined, WarningAmberRounded } from '@mui/icons-material';
 import { COLOR } from '@/constants/color';
 import { MONO } from '@/theme';
-import { FIX_LABELS, Finding, ISSUE_LABELS } from '@/types/types';
+import { Finding } from '@/types/types';
+import { fixLabel, issueLabel } from '@/i18n/labels';
+import { Trans, useTranslation } from 'react-i18next';
 import TypeChip from '../TypeChip';
 import { formatObserved } from './FindingsTableRow';
 
@@ -43,7 +45,11 @@ const Callout = ({ tone, title, items }: { tone: 'warn' | 'info'; title: string;
   </Box>
 );
 
-const FindingDetailDialog = ({ finding: f, onClose }: Props) => (
+const FindingDetailDialog = ({ finding: f, onClose }: Props) => {
+  const { t } = useTranslation();
+  const muted = (text: string) => <Box component="span" sx={{ color: COLOR.BLUEGRAY }}>{text}</Box>;
+
+  return (
   <Dialog
     open={f !== null}
     onClose={onClose}
@@ -82,7 +88,7 @@ const FindingDetailDialog = ({ finding: f, onClose }: Props) => (
           </Box>
           <IconButton
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('General.close')}
             size="small"
             sx={{ color: '#ffffff', padding: '4px', '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.08)' } }}
           >
@@ -94,36 +100,38 @@ const FindingDetailDialog = ({ finding: f, onClose }: Props) => (
           {f.issues.length > 0 && (
             <Callout
               tone="warn"
-              title="Data-quality issues"
-              items={f.issues.map((i) => (
-                <>
-                  {ISSUE_LABELS[i] ?? i}
-                  {i === 'duplicate' && f.duplicateOf && (
-                    <>
-                      {' '}of <Box component="span" sx={{ fontFamily: MONO }}>{f.duplicateOf}</Box>
-                    </>
-                  )}
-                  {i === 'type-mismatch' && f.inferredType && <> (looks like {f.inferredType})</>}
-                </>
-              ))}
+              title={t('Detail.issues')}
+              items={f.issues.map((i) =>
+                i === 'duplicate' && f.duplicateOf ? (
+                  <Trans
+                    i18nKey="Detail.duplicateOf"
+                    values={{ key: f.duplicateOf }}
+                    components={{ mono: <Box component="span" sx={{ fontFamily: MONO }} /> }}
+                  />
+                ) : i === 'type-mismatch' && f.inferredType ? (
+                  t('Detail.typeMismatch', { type: f.inferredType })
+                ) : (
+                  issueLabel(t, i)
+                ),
+              )}
             />
           )}
 
           <Box sx={{ mt: f.issues.length ? 2 : 0 }}>
-            <Field label="Case">
-              {f.caseIds.length ? f.caseIds.join(', ') : <Box component="span" sx={{ color: COLOR.BLUEGRAY }}>none</Box>}
+            <Field label={t('Columns.caseId')}>
+              {f.caseIds.length ? f.caseIds.join(', ') : muted(t('General.none'))}
             </Field>
-            <Field label="Type">
+            <Field label={t('Columns.type')}>
               <TypeChip text={f.type} />
             </Field>
-            <Field label="Entity">
+            <Field label={t('Columns.entity')}>
               <Box sx={{ fontFamily: MONO, fontSize: 13, wordBreak: 'break-all' }}>{f.entity}</Box>
             </Field>
-            <Field label="Observed">
+            <Field label={t('Columns.observedAt')}>
               {formatObserved(f.observedAt)}
               {f.observedAt && <Box sx={{ fontFamily: MONO, fontSize: 12, color: COLOR.BLUEGRAY }}>{f.observedAt}</Box>}
             </Field>
-            <Field label="Source">
+            <Field label={t('Columns.sourceUrl')}>
               {f.sourceUrl ? (
                 <Box
                   component="a"
@@ -140,21 +148,21 @@ const FindingDetailDialog = ({ finding: f, onClose }: Props) => (
                   <Box component="code" sx={{ fontFamily: MONO, fontSize: 12, wordBreak: 'break-all' }}>
                     {f.sourceRaw}
                   </Box>{' '}
-                  <Box component="span" sx={{ color: COLOR.BLUEGRAY }}>(not linked)</Box>
+                  {muted(t('Detail.notLinked'))}
                 </>
               ) : (
-                <Box component="span" sx={{ color: COLOR.BLUEGRAY }}>none</Box>
+                muted(t('General.none'))
               )}
             </Field>
-            <Field label="Notes">{f.notes || <Box component="span" sx={{ color: COLOR.BLUEGRAY }}>—</Box>}</Field>
+            <Field label={t('Columns.notes')}>{f.notes || muted(t('General.empty'))}</Field>
           </Box>
 
           {f.fixes.length > 0 && (
-            <Callout tone="info" title="Normalised on import" items={f.fixes.map((x) => FIX_LABELS[x] ?? x)} />
+            <Callout tone="info" title={t('Detail.fixes')} items={f.fixes.map((x) => fixLabel(t, x))} />
           )}
 
           <Box component="details" sx={{ mt: 2, fontSize: 13, '& summary': { cursor: 'pointer', color: COLOR.BLUEGRAY } }}>
-            <summary>Original record</summary>
+            <summary>{t('Detail.originalRecord')}</summary>
             <Box
               component="pre"
               sx={{ m: 0, mt: 1, p: 1, backgroundColor: COLOR.SURFACE, fontFamily: MONO, fontSize: 11.5, whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}
@@ -166,7 +174,7 @@ const FindingDetailDialog = ({ finding: f, onClose }: Props) => (
 
         <DialogActions disableSpacing sx={{ width: '100%', height: '56px', p: 0, backgroundColor: COLOR.SURFACE, display: 'flex' }}>
           <Button sx={{ flex: 1, height: '56px', border: `1px solid ${COLOR.BORDER}`, borderRadius: 0, color: COLOR.LIGHTGRAY }} onClick={onClose}>
-            <Typography>Close</Typography>
+            <Typography>{t('General.close')}</Typography>
           </Button>
           <Button
             component="a"
@@ -186,12 +194,13 @@ const FindingDetailDialog = ({ finding: f, onClose }: Props) => (
               '&.Mui-disabled': { backgroundColor: COLOR.GRAY, color: COLOR.BLUEGRAY },
             }}
           >
-            <Typography>Open source</Typography>
+            <Typography>{t('Detail.openSource')}</Typography>
           </Button>
         </DialogActions>
       </>
     )}
   </Dialog>
-);
+  );
+};
 
 export default FindingDetailDialog;

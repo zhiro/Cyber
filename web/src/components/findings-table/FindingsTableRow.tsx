@@ -2,7 +2,9 @@ import { Box, TableCell, TableRow, Tooltip, Typography } from '@mui/material';
 import { WarningAmberRounded } from '@mui/icons-material';
 import { COLOR } from '@/constants/color';
 import { MONO } from '@/theme';
-import { Finding, ISSUE_LABELS } from '@/types/types';
+import { Finding } from '@/types/types';
+import { issueLabel } from '@/i18n/labels';
+import { useTranslation } from 'react-i18next';
 import { Highlight } from '../Highlight';
 import TypeChip from '../TypeChip';
 
@@ -16,7 +18,10 @@ type Props = {
 const fmt = new Intl.DateTimeFormat('et-EE', { dateStyle: 'short', timeStyle: 'medium', timeZone: 'Europe/Tallinn' });
 export const formatObserved = (iso: string | null) => (iso ? fmt.format(new Date(iso)) : '—');
 
-const FindingsTableRow = ({ finding: f, terms, onOpen, onCaseClick }: Props) => (
+const FindingsTableRow = ({ finding: f, terms, onOpen, onCaseClick }: Props) => {
+  const { t } = useTranslation();
+
+  return (
   <TableRow
     hover
     onClick={() => onOpen(f)}
@@ -36,13 +41,13 @@ const FindingsTableRow = ({ finding: f, terms, onOpen, onCaseClick }: Props) => 
             arrow
             title={
               <Box component="div" sx={{ whiteSpace: 'pre-line' }}>
-                {f.issues.map((i) => ISSUE_LABELS[i] ?? i).join('\n')}
+                {f.issues.map((i) => issueLabel(t, i)).join('\n')}
               </Box>
             }
           >
             <Box
               component="span"
-              aria-label={`${f.issues.length} data-quality issues`}
+              aria-label={t('Findings.issueCount', { count: f.issues.length })}
               sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.25, color: COLOR.WARNING }}
             >
               <WarningAmberRounded sx={{ fontSize: 16 }} />
@@ -58,7 +63,7 @@ const FindingsTableRow = ({ finding: f, terms, onOpen, onCaseClick }: Props) => 
     <TableCell sx={{ whiteSpace: 'nowrap' }}>
       {f.caseIds.length === 0 ? (
         <Typography component="span" sx={{ color: COLOR.BLUEGRAY }}>
-          —
+          {t('General.empty')}
         </Typography>
       ) : (
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
@@ -100,6 +105,7 @@ const FindingsTableRow = ({ finding: f, terms, onOpen, onCaseClick }: Props) => 
     </TableCell>
 
   </TableRow>
-);
+  );
+};
 
 export default FindingsTableRow;

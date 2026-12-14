@@ -125,7 +125,7 @@ export default function App() {
   return (
     <div className="layout">
       <aside className="filters">
-        <h1>OSINT Findings</h1>
+        <h1>Cyber</h1>
 
         <label className="field">
           <span>Search</span>
