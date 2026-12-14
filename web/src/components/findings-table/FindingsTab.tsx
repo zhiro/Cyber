@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useFacetsQuery, useFindingsQuery } from '@/hooks/useFindings';
-import { DEFAULT_QUERY, Finding, FindingsQuery, SortKey } from '@/types/types';
+import { DEFAULT_QUERY, FindingsQuery, SortKey } from '@/types/types';
 import FindingsTable from './FindingsTable';
-import FindingsBulkActions from './FindingsBulkActions';
 
 const SORT_KEYS = new Set<string>(['id', 'caseId', 'entity', 'type', 'sourceUrl', 'observedAt', 'notes']);
 
@@ -49,7 +48,6 @@ function writeUrl(q: FindingsQuery) {
 const FindingsTab = () => {
   const [query, setQuery] = useState<FindingsQuery>(readUrl);
   const [searchText, setSearchText] = useState(query.q);
-  const [selected, setSelected] = useState<Map<string, Finding>>(new Map());
 
   const { data, isLoading, error } = useFindingsQuery(query);
   const { data: facets } = useFacetsQuery(query.includeDuplicates);
@@ -79,10 +77,6 @@ const FindingsTab = () => {
         setSearchText('');
         setQuery({ ...DEFAULT_QUERY, includeDuplicates: query.includeDuplicates, pageSize: query.pageSize });
       }}
-      showActions
-      BulkActions={FindingsBulkActions}
-      selected={selected}
-      setSelected={setSelected}
     />
   );
 };

@@ -108,7 +108,11 @@ The dataset is about 1,000 records (300 KB). The server loads the file at startu
 
 ### Frontend
 
-React + Vite + TypeScript. Filters are kept in the URL, so views are shareable and survive a reload. Search input is debounced, and outdated requests are aborted. Source links render only for vetted `http(s)` URLs, with `rel="noopener noreferrer"`.
+React + Vite + TypeScript with MUI. The components follow one split: `FindingsTab` holds the state and keeps it in the URL, and `FindingsTable` composes the `FindingsFilterSidebar`, the `FindingsHeaderBar` (title + count + search), the table header and rows, and the `FindingDetailDialog`, which opens when you click a row.
+
+- **Filters** are kept in the URL, so views are shareable and survive a reload.
+- **Search input** is debounced, and outdated requests are aborted.
+- **Source links** render only for vetted `http(s)` URLs, with `rel="noopener noreferrer"`.
 
 ## Requirements checklist
 
@@ -120,6 +124,6 @@ React + Vite + TypeScript. Filters are kept in the URL, so views are shareable a
 | Estonian + English search | diacritic folding + substring matching; see *Search* |
 | MCP `search_findings`, `get_finding`, `list_cases` | `src/mcp.ts` |
 | Streamable HTTP on `/mcp`, spec 2026-07-28 | SDK v2 `createMcpHandler`; `npm run mcp:smoke` checks it |
-| UI: search box, results with highlighted matches, type filter | `web/src/App.tsx`, `web/src/Highlight.tsx` |
-| UI: detail view with a link to the source | detail panel in `App.tsx` |
+| UI: search box, results with highlighted matches, type filter | `web/src/components/findings-table/`, `web/src/components/Highlight.tsx` |
+| UI: detail view with a link to the source | `FindingDetailDialog.tsx` |
 | Runs with Podman | `Containerfile` |
